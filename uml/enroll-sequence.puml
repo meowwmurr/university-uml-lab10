@@ -1,0 +1,24 @@
+@startuml
+title UC6. Зарегистрировать участие в проекте
+actor "Оператор учёта" as Operator
+boundary "console : ConsoleApp" as Console
+control "university : University" as University
+Operator -> Console : execute(line)
+activate Console
+Console -> University : enroll(ssNo, projectName, hours)
+activate University
+University -> University : researcher(ssNo)
+alt данные корректны, участия ещё нет
+    create entity "item : Participation" as Participation
+    University -> Participation : Participation(researcher, project, hours)
+    University --> Console : item
+    Console -> Participation : hours()
+    Participation --> Console : hours
+    Console --> Operator : подтверждение
+else неизвестные данные, часы ≤ 0 или повторная запись
+    University --> Console : IllegalArgumentException
+    Console --> Operator : сообщение об ошибке через run(...)
+end
+deactivate University
+deactivate Console
+@enduml

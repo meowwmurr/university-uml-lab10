@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Employee",
+    "modifier": "abstract ",
+    "fields": [
+      [
+        "String",
+        "ssNo"
+      ],
+      [
+        "String",
+        "name"
+      ],
+      [
+        "String",
+        "email"
+      ]
+    ],
+    "constructor": [
+      [
+        "String",
+        "ssNo"
+      ],
+      [
+        "String",
+        "name"
+      ],
+      [
+        "String",
+        "email"
+      ]
+    ]
+  },
+  {
+    "name": "AdministrativeEmployee",
+    "modifier": "final ",
+    "extends": "Employee",
+    "constructor": [
+      [
+        "String",
+        "ssNo"
+      ],
+      [
+        "String",
+        "name"
+      ],
+      [
+        "String",
+        "email"
+      ]
+    ]
+  },
+  {
+    "name": "ResearchAssociate",
+    "extends": "Employee",
+    "fields": [
+      [
+        "String",
+        "fieldOfStudy"
+      ]
+    ],
+    "constructor": [
+      [
+        "String",
+        "ssNo"
+      ],
+      [
+        "String",
+        "name"
+      ],
+      [
+        "String",
+        "email"
+      ],
+      [
+        "String",
+        "fieldOfStudy"
+      ]
+    ]
+  },
+  {
+    "name": "Lecturer",
+    "modifier": "final ",
+    "extends": "ResearchAssociate",
+    "constructor": [
+      [
+        "String",
+        "ssNo"
+      ],
+      [
+        "String",
+        "name"
+      ],
+      [
+        "String",
+        "email"
+      ],
+      [
+        "String",
+        "fieldOfStudy"
+      ]
+    ]
+  },
+  {
+    "name": "Faculty",
+    "record": true,
+    "fields": [
+      [
+        "String",
+        "name"
+      ],
+      [
+        "Employee",
+        "dean"
+      ]
+    ]
+  },
+  {
+    "name": "Institute",
+    "record": true,
+    "fields": [
+      [
+        "String",
+        "name"
+      ],
+      [
+        "String",
+        "address"
+      ],
+      [
+        "Faculty",
+        "faculty"
+      ]
+    ]
+  },
+  {
+    "name": "Project",
+    "record": true,
+    "fields": [
+      [
+        "String",
+        "name"
+      ],
+      [
+        "LocalDate",
+        "start"
+      ],
+      [
+        "LocalDate",
+        "end"
+      ]
+    ]
+  },
+  {
+    "name": "Participation",
+    "record": true,
+    "fields": [
+      [
+        "ResearchAssociate",
+        "researcher"
+      ],
+      [
+        "Project",
+        "project"
+      ],
+      [
+        "int",
+        "hours"
+      ]
+    ]
+  },
+  {
+    "name": "Course",
+    "record": true,
+    "fields": [
+      [
+        "int",
+        "id"
+      ],
+      [
+        "String",
+        "name"
+      ],
+      [
+        "double",
+        "weeklyHours"
+      ],
+      [
+        "Lecturer",
+        "lecturer"
+      ]
+    ]
+  }
+]

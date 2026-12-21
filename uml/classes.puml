@@ -1,0 +1,138 @@
+@startuml
+title Университетская информационная система — классы Java
+skinparam classAttributeIconSize 0
+hide empty members
+class AdministrativeEmployee {
+  ~AdministrativeEmployee(String, String, String)
+}
+class ConsoleApp {
+  -University university
+  +ConsoleApp()
+  {static} +void main(String[]) throws IOException
+  ~void run(BufferedReader, PrintWriter) throws IOException
+  ~String execute(String)
+  {static} -void expect(String[], int)
+}
+class Course <<record>> {
+  -int id
+  -String name
+  -double weeklyHours
+  -Lecturer lecturer
+  ~Course(int, String, double, Lecturer)
+  +String toString()
+  +int hashCode()
+  +boolean equals(Object)
+  +int id()
+  +String name()
+  +double weeklyHours()
+  +Lecturer lecturer()
+}
+abstract class Employee {
+  ~String ssNo
+  ~String name
+  ~String email
+  ~Employee(String, String, String)
+}
+class Faculty <<record>> {
+  -String name
+  -Employee dean
+  ~Faculty(String, Employee)
+  +String toString()
+  +int hashCode()
+  +boolean equals(Object)
+  +String name()
+  +Employee dean()
+}
+class Institute <<record>> {
+  -String name
+  -String address
+  -Faculty faculty
+  ~Institute(String, String, Faculty)
+  +String toString()
+  +int hashCode()
+  +boolean equals(Object)
+  +String name()
+  +String address()
+  +Faculty faculty()
+}
+class Lecturer {
+  ~Lecturer(String, String, String, String)
+}
+class Participation <<record>> {
+  -ResearchAssociate researcher
+  -Project project
+  -int hours
+  ~Participation(ResearchAssociate, Project, int)
+  +String toString()
+  +int hashCode()
+  +boolean equals(Object)
+  +ResearchAssociate researcher()
+  +Project project()
+  +int hours()
+}
+class Project <<record>> {
+  -String name
+  -LocalDate start
+  -LocalDate end
+  ~Project(String, LocalDate, LocalDate)
+  +String toString()
+  +int hashCode()
+  +boolean equals(Object)
+  +String name()
+  +LocalDate start()
+  +LocalDate end()
+}
+class ResearchAssociate {
+  ~String fieldOfStudy
+  ~ResearchAssociate(String, String, String, String)
+}
+class University {
+  -Map<String, Employee> employees
+  -Map<String, Faculty> faculties
+  -Map<String, Institute> institutes
+  -Map<ResearchAssociate, Set<Institute>> affiliations
+  -Map<String, Project> projects
+  -List<Participation> participations
+  -Map<Integer, Course> courses
+  ~University()
+  ~void registerAdministrative(String, String, String)
+  ~void registerResearcher(String, String, String, String, boolean, String)
+  -void register(Employee)
+  ~void addFaculty(String, String, String, String)
+  ~void addInstitute(String, String, String)
+  ~void affiliateResearcher(String, String)
+  -ResearchAssociate researcher(String)
+  ~void addProject(String, LocalDate, LocalDate)
+  ~Participation enroll(String, String, int)
+  ~Course assignCourse(String, int, String, double)
+  ~int employeeCount()
+  ~String summary()
+  {static} -<K, V> V require(Map<K, V>, K, String)
+  {static} -<K, V> void insert(Map<K, V>, K, V, String)
+}
+Employee <|-- AdministrativeEmployee
+ResearchAssociate <|-- Lecturer
+Employee <|-- ResearchAssociate
+ConsoleApp --> "1" University : university
+University "1" o-- "0..*" Faculty : faculties
+University "1" --> "0..*" Employee : employees
+University "1" --> "0..*" Project : projects
+University "1" --> "0..*" Course : courses
+Faculty "1" *-- "1..*" Institute : кафедры
+Faculty "0..*" --> "1" Employee : dean
+ResearchAssociate "0..*" -- "1..*" Institute : affiliations
+Participation "0..*" --> "1" ResearchAssociate : researcher
+Participation "0..*" --> "1" Project : project
+Course "0..*" --> "1" Lecturer : lecturer
+note on link
+  Курс связан с одним преподавателем.
+end note
+note bottom of Participation
+  Связь сотрудника и проекта с атрибутом hours.
+  Пара researcher/project уникальна.
+end note
+note bottom of University
+  Факультетов может быть 0 до первого ввода.
+  Кафедры индексируются по имени.
+end note
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "Оператор учёта" as Operator
+rectangle "Университетская информационная система" {
+  usecase "UC1. Зарегистрировать сотрудника" as UC1
+  usecase "UC2. Зарегистрировать факультет" as UC2
+  usecase "UC3. Добавить кафедру" as UC3
+  usecase "UC4. Прикрепить исследователя к кафедре" as UC4
+  usecase "UC5. Зарегистрировать проект" as UC5
+  usecase "UC6. Зарегистрировать участие в проекте" as UC6
+  usecase "UC7. Назначить учебный курс" as UC7
+  usecase "UC8. Просмотреть сводку по университету" as UC8
+}
+Operator -- UC1
+Operator -- UC2
+Operator -- UC3
+Operator -- UC4
+Operator -- UC5
+Operator -- UC6
+Operator -- UC7
+Operator -- UC8
+@enduml
