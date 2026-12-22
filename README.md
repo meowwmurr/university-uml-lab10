@@ -13,6 +13,22 @@
 | Последовательность UC6 | [модель](uml/enroll-sequence.puml) · [SVG](uml/enroll-sequence.svg) |
 | Активность UC7 | [модель](uml/assign-course-activity.puml) · [SVG](uml/assign-course-activity.svg) |
 
+### Диаграмма прецедентов
+
+![Диаграмма прецедентов](uml/use-cases.svg)
+
+### Диаграмма классов
+
+![Диаграмма классов](uml/classes.svg)
+
+### Диаграмма последовательности — регистрация участия в проекте
+
+![Диаграмма последовательности UC6](uml/enroll-sequence.svg)
+
+### Диаграмма активностей — назначение учебного курса
+
+![Диаграмма активностей UC7](uml/assign-course-activity.svg)
+
 ### Текстовый анализ
 
 Из существительных выделены классы `University`, `Faculty`, `Institute`, `Employee`, `AdministrativeEmployee`, `ResearchAssociate`, `Lecturer`, `Project`, `Participation` и `Course`. Слова «название», «адрес», «социальный код», «имя», «электронный адрес», «область исследований», «даты», «часы» и «номер курса» определяют атрибуты. Количество сотрудников вычисляется по реестру.
